@@ -1,17 +1,21 @@
 name: Charm
-version: 1.0
+version: '${project.version}'
 main: org.jestron.charm.Charm
+api-version: '1.16'
 author: Jestron
-description: Oyunculara ozel esyalarla efektler verir.
+description: Elde veya zirhta tasinan ozel esyalarla oyunculara efekt verir.
 
 commands:
   charm:
-    description: Ana Charm plugini komutu.
-    usage: /charm <add|remove|gui>
+    description: Charm yönetim komutu.
+    usage: /<command> yardim
     aliases: [efekt]
     permission: charm.admin
 
 permissions:
   charm.admin:
-    description: Charm plugini yonetici komutlarini kullanma izni.
+    description: Charm yönetim komutlarını ve menüsünü kullanma izni.
     default: op
+  charm.use:
+    description: Charm efektlerinden yararlanma izni (config.yml > izin-gerekli açıksa).
+    default: true
