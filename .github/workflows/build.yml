@@ -3,6 +3,7 @@ name: Derleme ve test
 on:
   push:
     branches: ['**']
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
@@ -11,18 +12,62 @@ permissions:
 
 jobs:
   derle:
+    name: Derle
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
           cache: maven
       - name: Derle ve birim testlerini çalıştır
         run: mvn -B -ntp clean package
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: Charm
           path: target/Charm-*.jar
           if-no-files-found: error
+
+  sunucu-testi:
+    name: ${{ matrix.yazilim || 'paper' }} ${{ matrix.mc }} (Java ${{ matrix.java }}${{ matrix.tr && ', tr_TR' || '' }})
+    needs: derle
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { mc: '1.16.1', java: 8 }
+          - { mc: '1.16.5', java: 8 }
+          - { mc: '1.17.1', java: 17 }
+          - { mc: '1.18.2', java: 17 }
+          - { mc: '1.18.2', java: 17, yazilim: purpur, tr: true }
+          - { mc: '1.19.4', java: 17 }
+          - { mc: '1.20.1', java: 17 }
+          - { mc: '1.20.4', java: 17 }
+          - { mc: '1.20.6', java: 21 }
+          - { mc: '1.21.1', java: 21 }
+          - { mc: '1.21.4', java: 21 }
+          - { mc: '1.21.8', java: 21 }
+          - { mc: '1.21.11', java: 21 }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v8
+        with:
+          name: Charm
+          path: jar
+      - name: Sunucuyu aç ve bot ile dene
+        working-directory: e2e
+        env:
+          TR_LOCALE: ${{ matrix.tr && 'true' || 'false' }}
+        run: |
+          npm install --no-audit --no-fund --loglevel=error
+          node run.js "${{ matrix.mc }}" "${{ matrix.yazilim || 'paper' }}" ../jar/Charm-*.jar

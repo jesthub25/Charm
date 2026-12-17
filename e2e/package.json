@@ -1,0 +1,8 @@
+{
+  "name": "charm-e2e",
+  "private": true,
+  "description": "Charm eklentisini gercek sunucuda bot oyuncuyla test eder",
+  "dependencies": {
+    "mineflayer": "^4.33.0"
+  }
+}
