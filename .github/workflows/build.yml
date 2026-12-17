@@ -1,0 +1,28 @@
+name: Derleme ve test
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Derle ve birim testlerini çalıştır
+        run: mvn -B -ntp clean package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Charm
+          path: target/Charm-*.jar
+          if-no-files-found: error

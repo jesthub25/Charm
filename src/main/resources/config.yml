@@ -1,0 +1,34 @@
+# ------------------------------------------------------------
+#  Charm - ayarlar          (değişiklikten sonra: /charm yenile)
+# ------------------------------------------------------------
+
+# Oyuncuların kaç tickte bir kontrol edileceği (20 tick = 1 saniye, 5-100 arası).
+# Slot değiştirme, el değiştirme ve doğma zaten anında algılanır; bu değer geri kalan durumlar içindir.
+kontrol-araligi: 20
+
+# true : Eşya bırakılınca efekt hemen kalkar (altta iksir varsa o geri gelir).
+# false: Eşya bırakılınca efekt, charm süresi kadar daha devam eder.
+birakinca-kaldir: true
+
+# true olursa efektleri yalnızca charm.use iznine sahip oyuncular alır.
+izin-gerekli: false
+
+# Charm olan bloklar/kafalar yere konulamaz. (Konulan blok charm özelliğini kaybeder.)
+yere-koymayi-engelle: true
+
+# /charm ekle komutunda verilebilecek en yüksek seviye (1-128).
+en-yuksek-seviye: 10
+
+# Charm efektlerinin çalışmayacağı dünyalar. Örnek: [arena, etkinlik]
+kapali-dunyalar: []
+
+efekt-gorunumu:
+  # Parçacıklar görünsün mü?
+  parcaciklar: false
+  # Ekranın köşesinde efekt simgesi görünsün mü?
+  simge: true
+  # Fener (beacon) tarzı, daha saydam görünüm.
+  ortam: true
+
+# Menü tıklama sesi. Kapatmak için boş bırakın: ''
+menu-sesi: 'ui.button.click'
