@@ -284,6 +284,11 @@ final class EffectEngine implements Listener, Runnable {
         }
     }
 
+    private static boolean overrides(PotionEffect added, PotionEffect current, Owned owned) {
+        if (added.getAmplifier() != owned.amplifier) return added.getAmplifier() > owned.amplifier;
+        return current == null || remaining(added) > remaining(current);
+    }
+
     /** 1.19.4+ sonsuz efektler negatif sure dondurur. */
     private static int remaining(PotionEffect effect) {
         return effect.getDuration() < 0 ? Integer.MAX_VALUE : effect.getDuration();
@@ -301,7 +306,8 @@ final class EffectEngine implements Listener, Runnable {
         if (owned == null) return;
 
         PotionEffect added = event.getNewEffect();
-        if (added == null || event.isOverride()) {
+        // event.isOverride() kullanilmaz: yalnizca gorunumu (parcacik/ortam) farkli zayif bir iksirde de true doner.
+        if (added == null || overrides(added, event.getOldEffect(), owned)) {
             state.owned.remove(event.getModifiedType());
             return;
         }

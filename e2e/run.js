@@ -182,7 +182,7 @@ async function main () {
   fs.writeFileSync(path.join(dir, 'eula.txt'), 'eula=true\n')
   fs.writeFileSync(path.join(dir, 'server.properties'), [
     'online-mode=false', 'server-port=25565', 'level-type=flat', 'spawn-protection=0', 'view-distance=4',
-    'allow-nether=false', 'spawn-monsters=false', 'spawn-animals=false', 'difficulty=easy', 'sync-chunk-writes=false',
+    'allow-nether=false', 'spawn-monsters=false', 'spawn-animals=false', 'difficulty=peaceful', 'sync-chunk-writes=false',
     'enforce-secure-profile=false', 'max-tick-time=-1', 'gamemode=survival'
   ].join('\n') + '\n')
   fs.writeFileSync(path.join(dir, 'bukkit.yml'), 'settings:\n  allow-end: false\n  connection-throttle: -1\n')
@@ -230,15 +230,18 @@ async function main () {
     await player.waitEffect('strength', 2)
     hold(8)
     ok((await player.waitEffect('strength', 1)).duration > 11000, 'charm oncesi iksir kalan suresiyle geri geldi')
-    server.send('effect clear Bot')
-    await player.waitNoEffect('strength')
-    hold(0)
-    await player.waitEffect('strength', 2)
-    server.send('effect give Bot minecraft:strength 600 0')
-    await sleep(1500)
-    ok((await player.effects()).strength.amplifier === 1, 'zayif iksir charmi bozmadi')
-    hold(8)
-    ok((await player.waitEffect('strength', 1)).duration > 11000, 'charm eldeyken icilen iksir geri geldi')
+    // Farkli bekleme sureleri: iksirden sonra charm hic / bir kez / birkac kez yenilenmisken.
+    for (const wait of [100, 800, 1600, 2400, 5000]) {
+      server.send('effect clear Bot')
+      await player.waitNoEffect('strength')
+      hold(0)
+      await player.waitEffect('strength', 2)
+      server.send('effect give Bot minecraft:strength 600 0')
+      await sleep(wait)
+      if ((await player.effects()).strength.amplifier !== 1) throw new Error('BASARISIZ: zayif iksir charmi bozdu')
+      hold(8)
+      ok((await player.waitEffect('strength', 1, 900)).duration > 11000, `charm eldeyken icilen iksir geri geldi (${wait} ms)`)
+    }
     server.send('effect give Bot minecraft:strength 600 4')
     await player.waitEffect('strength', 5)
     hold(0)
