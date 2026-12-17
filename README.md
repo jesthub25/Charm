@@ -64,4 +64,9 @@ mvn clean package
 
 Her gönderimde GitHub Actions, eklentiyi 1.16.1'den 1.21.11'e kadar gerçek sunucularda bir bot oyuncuyla dener (`e2e/run.js`).
 
+### Yeni sürüm yayınlama
+
+1. `pom.xml` sürümünü yükselt, `CHANGELOG.md` dosyasına aynı numarayla başlık ekle.
+2. **Actions → Release yayınla → Run workflow**.
+
 Geliştirici: Jestron
