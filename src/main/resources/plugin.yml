@@ -1,0 +1,17 @@
+name: Charm
+version: 1.0
+main: org.jestron.charm.Charm
+author: Jestron
+description: Oyunculara ozel esyalarla efektler verir.
+
+commands:
+  charm:
+    description: Ana Charm plugini komutu.
+    usage: /charm <add|remove|gui>
+    aliases: [efekt]
+    permission: charm.admin
+
+permissions:
+  charm.admin:
+    description: Charm plugini yonetici komutlarini kullanma izni.
+    default: op
